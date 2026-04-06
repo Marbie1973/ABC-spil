@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABC-spil</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #eaf4ff 0%, #dfeee7 100%);
+      min-height: 100vh;
+      color: #1f2937;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2.2rem;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 1.08rem;
+      color: #4b5563;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat-box {
+      background: #f3f4f6;
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .progress-wrap {
+      margin-top: 18px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 18px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      transition: width 0.35s ease;
+    }
+
+    .feedback {
+      margin-top: 18px;
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .feedback.neutral {
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    .feedback.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .feedback.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .feedback.warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .equation-box {
+      background: #111827;
+      color: white;
+      border-radius: 24px;
+      padding: 28px 18px;
+      font-size: 2.3rem;
+      text-align: center;
+      font-weight: bold;
+      margin: 18px 0 26px;
+      word-break: break-word;
+    }
+
+    .label-top {
+      text-align: center;
+      color: #6b7280;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .input-card label {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .input-card input {
+      width: 100%;
+      height: 56px;
+      border: 2px solid #d1d5db;
+      border-radius: 16px;
+      padding: 0 14px;
+      font-size: 1.2rem;
+    }
+
+    .input-card input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .hint {
+      margin-top: 8px;
+      color: #6b7280;
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    button {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .success-screen {
+      text-align: center;
+      display: none;
+    }
+
+    .trophy {
+      font-size: 4rem;
+      margin-bottom: 10px;
+    }
+
+    .success-screen h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .success-message {
+      font-size: 1.15rem;
+      color: #374151;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .done-box {
+      background: #f3f4f6;
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 1.08rem;
+      color: #374151;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 700px) {
+      .inputs {
+        grid-template-columns: 1fr;
+      }
+
+      .equation-box {
+        font-size: 1.7rem;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="gameScreen">
+      <div class="card">
+        <h1>Spil: Find a, b og c</h1>
+        <div class="subtitle">
+          Find koefficienterne i andengradspolynomiet.<br>
+          Du skal have <strong>10 rigtige i træk</strong> for at klare spillet.
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="stat-label">I træk</div>
+            <div class="stat-value" id="streak">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Bedste</div>
+            <div class="stat-value" id="best">0</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Fremgang mod 10 rigtige</span>
+            <span id="progressText">0/10</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="feedback neutral" id="feedback">
+          Skriv koefficienterne for polynomiet nedenfor.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label-top">Andengradspolynomium</div>
+        <div class="equation-box" id="equation"></div>
+
+        <div class="inputs">
+          <div class="input-card">
+            <label for="aInput">a</label>
+            <input id="aInput" type="number" inputmode="numeric" placeholder="Skriv a">
+            <div class="hint">Tallet foran x²</div>
+          </div>
+          <div class="input-card">
+            <label for="bInput">b</label>
+            <input id="bInput" type="number" inputmode="numeric" placeholder="Skriv b">
+            <div class="hint">Tallet foran x</div>
+          </div>
+          <div class="input-card">
+            <label for="cInput">c</label>
+            <input id="cInput" type="number" inputmode="numeric" placeholder="Skriv c">
+            <div class="hint">Tallet uden x</div>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <button class="primary" id="checkBtn">Tjek svar</button>
+          <button class="secondary" id="restartBtn">Start forfra</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card success-screen" id="successScreen">
+      <div class="trophy">🏆</div>
+      <h2>Fantastisk!</h2>
+      <div class="success-message">
+        Du har identificeret <strong>a, b og c korrekt 10 gange i træk</strong>.
+      </div>
+      <div class="done-box">
+        Nu er du klar til at gå videre til næste skridt med andengradspolynomier.
+      </div>
+      <button class="primary" id="playAgainBtn">Prøv igen</button>
+    </div>
+  </div>
+
+  <script>
+    const encouragements = [
+      'Flot! Du har styr på det.',
+      'Yes! Det er helt rigtigt.',
+      'Godt set! Du fandt koefficienterne.',
+      'Super! Du læser polynomiet korrekt.',
+      'Stærkt! Bliv ved sådan.',
+      'Perfekt! Endnu en rigtig.'
+    ];
+
+    const gentleCorrections = [
+      'Ikke helt endnu – prøv at læse leddene én gang til.',
+      'Tæt på. Kig især på fortegnene.',
+      'Prøv igen. Husk: a står foran x², b foran x, og c er tallet alene.',
+      'Næsten – se efter om et led mangler eller har minus foran.'
+    ];
+
+    let current = null;
+    let streak = 0;
+    let best = 0;
+
+    const streakEl = document.getElementById('streak');
+    const bestEl = document.getElementById('best');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+    const feedbackEl = document.getElementById('feedback');
+    const equationEl = document.getElementById('equation');
+    const aInput = document.getElementById('aInput');
+    const bInput = document.getElementById('bInput');
+    const cInput = document.getElementById('cInput');
+    const gameScreen = document.getElementById('gameScreen');
+    const successScreen = document.getElementById('successScreen');
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pickNonZero(min, max) {
+      let n = 0;
+      while (n === 0) {
+        n = randInt(min, max);
+      }
+      return n;
+    }
+
+    function generatePolynomial() {
+      return {
+        a: pickNonZero(-5, 5),
+        b: randInt(-9, 9),
+        c: randInt(-9, 9)
+      };
+    }
+
+    function formatPolynomial(poly) {
+      const parts = [];
+
+      if (poly.a === 1) {
+        parts.push('x²');
+      } else if (poly.a === -1) {
+        parts.push('-x²');
+      } else {
+        parts.push(poly.a + 'x²');
+      }
+
+      if (poly.b !== 0) {
+        if (poly.b === 1) {
+          parts.push('+ x');
+        } else if (poly.b === -1) {
+          parts.push('- x');
+        } else if (poly.b > 0) {
+          parts.push('+ ' + poly.b + 'x');
+        } else {
+          parts.push('- ' + Math.abs(poly.b) + 'x');
+        }
+      }
+
+      if (poly.c !== 0) {
+        if (poly.c > 0) {
+          parts.push('+ ' + poly.c);
+        } else {
+          parts.push('- ' + Math.abs(poly.c));
+        }
+      }
+
+      return 'f(x) = ' + parts.join(' ');
+    }
+
+    function setFeedback(text, type) {
+      feedbackEl.textContent = text;
+      feedbackEl.className = 'feedback ' + type;
+    }
+
+    function updateStats() {
+      streakEl.textContent = streak;
+      bestEl.textContent = best;
+      progressTextEl.textContent = streak + '/10';
+      progressFillEl.style.width = (streak / 10) * 100 + '%';
+    }
+
+    function clearInputs() {
+      aInput.value = '';
+      bInput.value = '';
+      cInput.value = '';
+      aInput.focus();
+    }
+
+    function newRound() {
+      current = generatePolynomial();
+      equationEl.textContent = formatPolynomial(current);
+      clearInputs();
+    }
+
+    function finishGame() {
+      gameScreen.style.display = 'none';
+      successScreen.style.display = 'block';
+    }
+
+    function restartGame() {
+      streak = 0;
+      best = 0;
+      updateStats();
+      setFeedback('Skriv koefficienterne for polynomiet nedenfor.', 'neutral');
+      successScreen.style.display = 'none';
+      gameScreen.style.display = 'block';
+      newRound();
+    }
+
+    function randomFrom(arr) {
+      return arr[randInt(0, arr.length - 1)];
+    }
+
+    function checkAnswer() {
+      if (aInput.value === '' || bInput.value === '' || cInput.value === '') {
+        setFeedback('Skriv først et tal i alle tre felter.', 'warn');
+        return;
+      }
+
+      const a = Number(aInput.value);
+      const b = Number(bInput.value);
+      const c = Number(cInput.value);
+
+      if (a === current.a && b === current.b && c === current.c) {
+        streak += 1;
+        if (streak > best) best = streak;
+        updateStats();
+        setFeedback(randomFrom(encouragements), 'success');
+
+        if (streak >= 10) {
+          finishGame();
+        } else {
+          setTimeout(newRound, 700);
+        }
+      } else {
+        if (streak > best) best = streak;
+        streak = 0;
+        updateStats();
+        setFeedback(
+          randomFrom(gentleCorrections) + ' Rigtigt svar: a = ' + current.a + ', b = ' + current.b + ', c = ' + current.c + '.',
+          'error'
+        );
+        setTimeout(newRound, 1400);
+      }
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', checkAnswer);
+    document.getElementById('restartBtn').addEventListener('click', restartGame);
+    document.getElementById('playAgainBtn').addEventListener('click', restartGame);
+
+    [aInput, bInput, cInput].forEach(input => {
+      input.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+          checkAnswer();
+        }
+      });
+    });
+
+    updateStats();
+    newRound();
+  </script>
+</body>
+</html>
